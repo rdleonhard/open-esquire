@@ -58,8 +58,41 @@ export const metadata = {
     images: ["/images/elegant_logo.webp"],
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: "Open Esquire",
+  url: siteUrl,
+  logo: `${siteUrl}/images/elegant_logo.webp`,
+  description:
+    "Attorney-led counsel for founders and operators: contracts, Web3, and compliance-aware strategy.",
+  email: "openlawesq@gmail.com",
+  areaServed: "US",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pittsburgh",
+    addressRegion: "PA",
+    addressCountry: "US",
+  },
+  founder: {
+    "@type": "Person",
+    name: "Rob Leonhard",
+    jobTitle: "Attorney",
+    url: `${siteUrl}/bio/`,
+  },
+  sameAs: ["https://x.com/ethlawyer", "https://github.com/rdleonhard"],
+  knowsAbout: [
+    "Commercial contracts",
+    "Blockchain and digital assets law",
+    "Regulatory compliance",
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -69,6 +102,10 @@ export default function RootLayout({ children }) {
       className={[sans.variable, serif.variable, mono.variable].join(" ")}
     >
       <body className="font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-950"

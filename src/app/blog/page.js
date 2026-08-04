@@ -146,12 +146,12 @@ export default function Blog() {
                 If a post relates to your situation, send a short note with your
                 timeline and context. We’ll respond with next steps.
               </p>
-              <a
+              <Link
                 href="/#contact"
                 className="mt-6 inline-flex items-center justify-center bg-ink-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink-800"
               >
                 Email to get started
-              </a>
+              </Link>
             </div>
           </aside>
         </div>

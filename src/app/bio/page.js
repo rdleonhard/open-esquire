@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Eyebrow from "../../components/Eyebrow";
@@ -43,12 +44,12 @@ export default function Bio() {
                 </li>
               ))}
             </ul>
-            <a
+            <Link
               href="/#contact"
               className="mt-8 inline-flex items-center justify-center bg-ink-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink-800"
             >
               Contact
-            </a>
+            </Link>
           </aside>
 
           <div>
@@ -62,11 +63,10 @@ export default function Bio() {
                 pragmatic legal strategy and execution.
               </p>
               <p>
-                Open Esquire was conceptualized by legal engineer Ross Campbell
-                and launched out of Bushwick in Brooklyn, NY, creating the first
-                instance of a hybrid LLC/DAO. Open Esquire began tokenizing
-                products on Uniswap v1, most notably the Uniring, which was the
-                first to integrate an NFC chip into the blockchain.
+                He leads Open Esquire, one of the first hybrid LLC/DAO legal
+                practices, and has advised projects across the Ethereum
+                ecosystem since the firm&apos;s founding—full history in the
+                timeline below.
               </p>
               <p>
                 Mission: to modernize legal services through rigorous

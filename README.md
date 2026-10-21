@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Open Esquire — firm website
 
-## Getting Started
+Source for [www.openesquire.com](https://www.openesquire.com/), the website of Open Esquire
+("Counsel for the on-chain economy"). Next.js static export, deployed to GitHub Pages from
+`main` by `.github/workflows/deploy.yml`. The `CNAME` file pins the custom domain.
 
-First, run the development server:
+## Brand
+
+The site is built on the firm's stationery kit (dark sheet on a black stage, gold hairlines,
+`// ` mono labels). Tokens and component styles live in `src/app/globals.css`; the three
+brand fonts (Chakra Petch, Space Grotesk, JetBrains Mono) load through `next/font/google`.
+The seal is `public/seal.png`.
+
+The firm name is written **Open Esquire** with no entity suffix, anywhere.
+
+## Routes
+
+- `/` — practice areas, how the firm works, counsel summary, contact form
+- `/bio` — Robert D. Leonhard: role, practice, education and service, research, projects, firm history
+- `/blog` — essays and the SSRN research papers
+- 404 and error pages share the same stationery
+
+Shared, verified facts (links, papers, practice copy) are in `src/lib/content.js`.
+The contact form posts to FormSubmit from `src/components/ContactForm.js`.
+
+## Develop
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build   # static export to ./out
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

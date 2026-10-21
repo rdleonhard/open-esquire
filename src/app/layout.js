@@ -1,85 +1,147 @@
 import "./globals.css";
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Chakra_Petch, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { contactEmail, links, siteUrl, tagline } from "../lib/content";
 
-const sans = Instrument_Sans({
+const chakra = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["500", "700"],
+  variable: "--font-chakra",
   display: "swap",
 });
 
-const serif = Instrument_Serif({
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-serif",
+  weight: ["400", "500", "600"],
+  variable: "--font-grotesk",
   display: "swap",
-  weight: ["400"],
 });
 
-const mono = IBM_Plex_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
   weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
 });
 
-const siteUrl = "https://www.openesquire.com";
+const title = `Open Esquire — ${tagline}`;
+const description =
+  "Open Esquire is a Pittsburgh law practice for founders, funds, and operators in the on-chain economy: corporate and securities work, digital-asset mechanics, and regulatory strategy you can actually ship against.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Open Esquire — Technology & blockchain counsel",
+    default: title,
     template: "%s · Open Esquire",
   },
-  description:
-    "Attorney-led counsel for founders and operators: contracts, Web3, and compliance-aware strategy—clear, precise, and built to ship.",
+  description,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName: "Open Esquire",
-    title: "Open Esquire — Technology & blockchain counsel",
-    description:
-      "Attorney-led counsel for founders and operators: contracts, Web3, and compliance-aware strategy—clear, precise, and built to ship.",
+    title,
+    description,
     images: [
       {
-        url: "/images/elegant_logo.webp",
-        width: 900,
-        height: 900,
-        alt: "Open Esquire",
+        url: "/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Open Esquire — Counsel for the on-chain economy",
       },
     ],
   },
   twitter: {
-    card: "summary",
-    title: "Open Esquire — Technology & blockchain counsel",
-    description:
-      "Attorney-led counsel for founders and operators: contracts, Web3, and compliance-aware strategy.",
-    images: ["/images/elegant_logo.webp"],
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-card.png"],
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+};
+
+export const viewport = {
+  themeColor: "#050608",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: "Open Esquire",
+  slogan: tagline,
+  url: `${siteUrl}/`,
+  email: contactEmail,
+  image: `${siteUrl}/og-card.png`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pittsburgh",
+    addressRegion: "PA",
+    addressCountry: "US",
+  },
+  founder: {
+    "@type": "Person",
+    name: "Robert D. Leonhard",
+    jobTitle: "Attorney",
+    url: `${siteUrl}/bio/`,
+    sameAs: [links.profile, links.github, links.x],
+  },
+  sameAs: [links.x, links.github],
+  knowsAbout: [
+    "Corporate and securities law",
+    "Digital assets",
+    "Regulatory strategy and compliance",
+    "Commercial contracts",
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={[sans.variable, serif.variable, mono.variable].join(" ")}
+      className={[chakra.variable, grotesk.variable, jetbrains.variable].join(
+        " ",
+      )}
     >
-      <body className="font-sans">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-950"
-        >
+      <body>
+        <a href="#main" className="oe-skip">
           Skip to content
         </a>
-        <div className="min-h-screen bg-stone-50 text-slate-900">
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
+        <div className="oe-stage">
+          <div className="oe-sheet">
+            {/* Seal watermark from the stationery kit */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="oe-watermark"
+              src="/seal.png"
+              alt=""
+              aria-hidden="true"
+              width={460}
+              height={460}
+              loading="lazy"
+            />
+            <div className="oe-z">
+              <SiteHeader />
+            </div>
+            <main id="main" className="oe-z oe-main">
+              {children}
+            </main>
+            <div className="oe-z">
+              <SiteFooter />
+            </div>
+          </div>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );

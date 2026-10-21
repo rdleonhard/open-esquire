@@ -1,182 +1,311 @@
-"use client";
+import Link from "next/link";
+import { links, papers } from "../../lib/content";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import Eyebrow from "../../components/Eyebrow";
+export const metadata = {
+  title: "Robert D. Leonhard — Counsel",
+  description:
+    "Robert D. Leonhard: Pennsylvania attorney, founder of Open Esquire, and General Counsel of CW Digital Funds. Corporate and securities law, digital assets, and regulatory strategy for the on-chain economy.",
+  alternates: { canonical: "/bio/" },
+};
+
+const practiceRows = [
+  [
+    "Corporate & securities",
+    "Offerings, funds, governance, and commercial transactions. Securities Acts, Investment Company Act, Dodd-Frank.",
+  ],
+  [
+    "Digital assets",
+    "Token mechanics, launches, DAOs, governance, and on-chain economics.",
+  ],
+  [
+    "Regulatory strategy",
+    "Compliance programs, BSA/KYC, and enforcement questions.",
+  ],
+  [
+    "Technology",
+    "Hands-on with Linux, Docker, Python, Solidity, embedded systems, and applied AI.",
+  ],
+];
+
+const education = [
+  [
+    "2018",
+    "LL.M., Energy & Sustainable Development Law",
+    "West Virginia University College of Law",
+  ],
+  ["2009", "J.D.", "University of Pittsburgh School of Law"],
+  ["2007", "Reed Smith Fellowship", "University of Pittsburgh School of Law"],
+  ["2003", "B.F.A.", "West Virginia University"],
+];
+
+const history = [
+  [
+    "2019",
+    "Open Esquire is conceptualized by legal engineer Ross Campbell and launched out of Bushwick in Brooklyn, NY, creating the first instance of a hybrid LLC/DAO. The firm begins tokenizing products on Uniswap v1, most notably the Uniring, the first to integrate an NFC chip into the blockchain.",
+  ],
+  [
+    "2020",
+    "Blockchain usage expands as the world is introduced to NFTs. Open Esquire provides services to dozens of projects across the Ethereum ecosystem.",
+  ],
+  ["2021", "Rob Leonhard takes leadership of the firm."],
+  [
+    "2022–present",
+    "Open Esquire continues providing clients with legal services integrating AI, programming, and web3 mechanics.",
+  ],
+];
 
 export default function Bio() {
   return (
-    <div className="bg-stone-50">
-      <section className="relative overflow-hidden border-b border-ink-800 bg-ink-950 text-white">
-        <div className="absolute inset-0 bg-hero-radial" />
-        <div className="absolute inset-0 bg-grain opacity-40" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
-          <div className="max-w-3xl">
-            <Eyebrow dark>Attorney bio</Eyebrow>
-            <h1 className="mt-5 font-serif text-5xl font-normal tracking-tight md:text-6xl">
-              Rob Leonhard
-            </h1>
-            <div className="mt-6 h-px w-16 bg-gold-500" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300/90">
-              Legal engineering and blockchain-focused counsel for teams
-              operating at the frontier—delivered with clarity and discipline.
-            </p>
-          </div>
+    <>
+      <div className="oe-titlerow">
+        <div>
+          <p className="oe-label">Counsel</p>
+          <h1 className="oe-title oe-title--page" style={{ marginTop: 14 }}>
+            ROBERT D. LEONHARD
+          </h1>
+        </div>
+        <p className="oe-matter">Attorney · Founder, Open Esquire</p>
+      </div>
+
+      <dl className="oe-meta" style={{ marginTop: 30 }}>
+        <dt>Role</dt>
+        <dd>Founder, Open Esquire · General Counsel, CW Digital Funds</dd>
+        <dt>Admitted</dt>
+        <dd>Pennsylvania</dd>
+        <dt>Based</dt>
+        <dd>Pittsburgh, Pennsylvania</dd>
+        <dt>Profile</dt>
+        <dd className="re">
+          <a href={links.profile} rel="noopener noreferrer">
+            rdleonhard.github.io/rob_profile ↗
+          </a>
+        </dd>
+      </dl>
+
+      <div className="oe-divider" />
+
+      <section aria-labelledby="summary-title">
+        <h2 id="summary-title" className="oe-label">
+          Summary
+        </h2>
+        <div className="oe-prose" style={{ marginTop: 12 }}>
+          <p>
+            Rob Leonhard is a Pennsylvania attorney and the founder of Open
+            Esquire, with seventeen-plus years in private practice. He serves as
+            General Counsel of CW Digital Funds, a digital-asset investment
+            manager, and has acted as outside counsel to more than thirty
+            clients across the Ethereum ecosystem on offerings, funds, DAOs,
+            governance, commercial transactions, enforcement questions, and
+            compliance.
+          </p>
+          <p>
+            He works hands-on with the technology his clients build—Linux,
+            Docker, Python, Solidity, embedded systems, and applied AI—and the
+            firm’s mission follows from that: to modernize legal services
+            through rigorous engineering discipline, clear writing, and
+            technology-aware counsel.
+          </p>
+        </div>
+        <div className="oe-callout" style={{ marginTop: 22 }}>
+          <ul>
+            <li>
+              <strong>For founders and funds.</strong> Corporate and securities
+              work, digital-asset mechanics, and regulatory strategy—delivered
+              as memos you can act on and contracts you can defend.
+            </li>
+            <li>
+              <strong>For anyone evaluating the firm.</strong> The record is
+              public: research on SSRN, code on GitHub, and a full personal
+              profile, linked below.
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-        <div className="grid gap-14 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] md:gap-16">
-          <aside>
-            <Eyebrow>Summary</Eyebrow>
-            <ul className="mt-6 space-y-0 border-t border-stone-200">
-              {[
-                "Blockchain law and emerging technology strategy",
-                "Contract drafting, negotiation, and risk allocation",
-                "Compliance-aware product and go-to-market guidance",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="border-b border-stone-200 py-4 text-sm leading-relaxed text-slate-700"
-                >
-                  {item}
-                </li>
+      <section className="oe-section" aria-labelledby="practice-title">
+        <h2 id="practice-title" className="oe-label">
+          I. Practice
+        </h2>
+        <div className="oe-tablewrap" style={{ marginTop: 16 }}>
+          <table className="oe-table">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              {practiceRows.map(([area, scope]) => (
+                <tr key={area}>
+                  <td className="lead">{area}</td>
+                  <td>{scope}</td>
+                </tr>
               ))}
-            </ul>
-            <a
-              href="/#contact"
-              className="mt-8 inline-flex items-center justify-center bg-ink-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink-800"
-            >
-              Contact
-            </a>
-          </aside>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <div>
-            <h2 className="font-serif text-3xl font-normal tracking-tight text-slate-900">
-              Profile
-            </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
-              <p>
-                Rob Leonhard is a legal engineer and blockchain lawyer based in
-                Pittsburgh, PA. He supports builders and operators with
-                pragmatic legal strategy and execution.
-              </p>
-              <p>
-                Open Esquire was conceptualized by legal engineer Ross Campbell
-                and launched out of Bushwick in Brooklyn, NY, creating the first
-                instance of a hybrid LLC/DAO. Open Esquire began tokenizing
-                products on Uniswap v1, most notably the Uniring, which was the
-                first to integrate an NFC chip into the blockchain.
-              </p>
-              <p>
-                Mission: to modernize legal services through rigorous
-                engineering discipline, clear writing, and technology-aware
-                counsel.
+      <section className="oe-section" aria-labelledby="education-title">
+        <h2 id="education-title" className="oe-label">
+          II. Education &amp; service
+        </h2>
+        <div className="oe-tablewrap" style={{ marginTop: 16 }}>
+          <table className="oe-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Credential</th>
+                <th scope="col">Institution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {education.map(([year, credential, institution]) => (
+                <tr key={credential}>
+                  <td className="mono">{year}</td>
+                  <td className="lead">{credential}</td>
+                  <td>{institution}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="oe-p oe-prose" style={{ marginTop: 20 }}>
+          <strong>Military service.</strong> U.S. Army and West Virginia
+          National Guard, Field Artillery, non-commissioned officer (E-5).
+          Convoy escort duty and a one-year deployment to Iraq.
+        </p>
+      </section>
+
+      <section
+        id="research"
+        className="oe-section"
+        aria-labelledby="research-title"
+      >
+        <h2 id="research-title" className="oe-label">
+          III. Research
+        </h2>
+        <p className="oe-p oe-prose" style={{ marginTop: 12 }}>
+          Five working papers on Ethereum, published on SSRN between 2016 and
+          2019.
+        </p>
+        <ol className="oe-points" style={{ marginTop: 20 }}>
+          {papers.map((paper) => (
+            <li key={paper.id}>
+              <div>
+                <h3 className="oe-h3">
+                  <a href={paper.href} rel="noopener noreferrer">
+                    {paper.title}
+                  </a>
+                </h3>
+                <p className="oe-cite" style={{ marginTop: 6 }}>
+                  {paper.cite}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="oe-prose" style={{ marginTop: 24 }}>
+          <p>
+            The papers have been cited in the Journal of Financial Regulation
+            (Oxford University Press, 2020), a European Commission Joint
+            Research Centre report (2018), the UMKC Law Review, vol. 88 (2019),
+            Frontiers in Blockchain, IEEE, and Annual Reviews. A 2024 Imperial
+            College survey describes the carbon-credit paper as “probably the
+            first published work on combining carbon credit and DLT.”
+          </p>
+        </div>
+      </section>
+
+      <section className="oe-section" aria-labelledby="built-title">
+        <h2 id="built-title" className="oe-label">
+          IV. Built
+        </h2>
+        <ol className="oe-points" style={{ marginTop: 16 }}>
+          <li>
+            <div>
+              <h3 className="oe-h3">
+                <a href={links.verifier} rel="noopener noreferrer">
+                  Open Esquire Verifier ↗
+                </a>
+              </h3>
+              <p className="oe-p">
+                A public docket of attorney rulings on AI-presented case law,
+                recorded from an ESP32 hardware device.
               </p>
             </div>
-          </div>
+          </li>
+          <li>
+            <div>
+              <h3 className="oe-h3">
+                <a href={links.testament} rel="noopener noreferrer">
+                  Testament Network ↗
+                </a>
+              </h3>
+              <p className="oe-p">
+                A will clause, an app, and a decentralized network that keep a
+                person’s story alive after they’re gone.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 className="oe-h3">
+                <a href={links.github} rel="noopener noreferrer">
+                  github.com/rdleonhard ↗
+                </a>
+              </h3>
+              <p className="oe-p">Source for the above and other work.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section className="oe-section" aria-labelledby="history-title">
+        <h2 id="history-title" className="oe-label">
+          V. Firm history
+        </h2>
+        <div className="oe-tablewrap" style={{ marginTop: 16 }}>
+          <table className="oe-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              {history.map(([year, note]) => (
+                <tr key={year}>
+                  <td className="mono">{year}</td>
+                  <td>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section className="border-y border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-          <Eyebrow>History</Eyebrow>
-          <h2 className="mt-4 font-serif text-3xl font-normal tracking-tight text-slate-900 md:text-4xl">
-            Experience timeline
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-            A quick, high-level snapshot of the firm’s evolution and focus over
-            time.
-          </p>
-          <div className="mt-12">
-            <Timeline />
-          </div>
+      <section className="oe-section" aria-labelledby="next-title">
+        <h2 id="next-title" className="oe-label">
+          Next step
+        </h2>
+        <p className="oe-p oe-prose" style={{ marginTop: 12 }}>
+          Tell us what you are building and your timeline. A short note with
+          context is enough to start.
+        </p>
+        <div className="oe-actions" style={{ marginTop: 20 }}>
+          <Link href="/#contact" className="oe-btn">
+            Request a consult
+          </Link>
+          <a
+            href={links.profile}
+            rel="noopener noreferrer"
+            className="oe-btn oe-btn--ghost"
+          >
+            Personal profile ↗
+          </a>
         </div>
       </section>
-
-      <section className="relative overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-atmosphere" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-24">
-          <AnimatedQuotes />
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function Timeline() {
-  const timelineData = [
-    {
-      year: "2019",
-      text: "Open Ξsquire was conceptualized by elite legal engineer Ross Campbell and launched out of Bushwick in Brooklyn, NY, creating the first instance of a hybrid LLC/DAO. Open Ξsquire began tokenizing products on Uniswap v1, most notably the Uniring, which was the first to integrate an NFC chip into the blockchain.",
-    },
-    {
-      year: "2020",
-      text: "Covid hits, blockchain usage explodes with the world being introduced to NFTs. Open Ξsquire provides services to dozens of projects across the Ethereum ecosystem.",
-    },
-    {
-      year: "2021",
-      text: "Rob Leonhard took leadership, revolutionizing legal tech.",
-    },
-    {
-      year: "2022-Present",
-      text: "Open Ξsquire continues providing clients with cutting-edge legal services integrating AI, programming and web3 mechanics.",
-    },
-  ];
-
-  return (
-    <div className="border-t border-stone-200">
-      {timelineData.map((item, index) => (
-        <motion.div
-          key={item.year}
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.05, duration: 0.45 }}
-          className="grid gap-3 border-b border-stone-200 py-8 md:grid-cols-[8rem_1fr] md:gap-10"
-        >
-          <div className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-gold-700">
-            {item.year}
-          </div>
-          <div className="text-sm leading-relaxed text-slate-700 md:text-base">
-            {item.text}
-          </div>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-function AnimatedQuotes() {
-  const quotes = [
-    "“The law is not static. It evolves, just like technology.”",
-    "“Automation in legal practice is not the future—it's the present.”",
-    "“Blockchain is not just for finance. It's revolutionizing law.”",
-    "“Artificial Intelligence will redefine how legal systems work.”",
-  ];
-  const reduceMotion = useReducedMotion();
-  const [quoteIndex, setQuoteIndex] = useState(0);
-
-  useEffect(() => {
-    if (reduceMotion) return undefined;
-    const interval = setInterval(() => {
-      setQuoteIndex((prev) => (prev + 1) % quotes.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [quotes.length, reduceMotion]);
-
-  return (
-    <motion.div
-      key={quoteIndex}
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.5 }}
-      className="mx-auto max-w-3xl text-center"
-    >
-      <div className="mx-auto mb-8 h-px w-12 bg-gold-500/70" />
-      <p className="font-serif text-2xl font-normal leading-snug text-white md:text-3xl md:leading-snug">
-        {quotes[quoteIndex]}
-      </p>
-    </motion.div>
+    </>
   );
 }

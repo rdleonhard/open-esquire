@@ -2,9 +2,6 @@
 
 import { useState } from "react";
 
-const inputClasses =
-  "border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-slate-500 transition focus:border-gold-400 focus:outline-none";
-
 export default function ContactForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
@@ -39,7 +36,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-10 grid max-w-lg gap-5">
+    <form onSubmit={handleSubmit} className="oe-form">
       <input
         type="hidden"
         name="_subject"
@@ -51,41 +48,31 @@ export default function ContactForm() {
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
-        className="hidden"
+        className="oe-honey"
       />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-2 text-sm font-medium text-slate-200">
-          Name
-          <input name="name" autoComplete="name" required className={inputClasses} />
+      <div className="oe-form-row">
+        <label className="oe-field">
+          <span>Name</span>
+          <input name="name" autoComplete="name" required />
         </label>
-        <label className="grid gap-2 text-sm font-medium text-slate-200">
-          Email
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            className={inputClasses}
-          />
+        <label className="oe-field">
+          <span>Email</span>
+          <input name="email" type="email" autoComplete="email" required />
         </label>
       </div>
-      <label className="grid gap-2 text-sm font-medium text-slate-200">
-        What are you building—and your timeline?
-        <textarea name="message" rows={4} required className={inputClasses} />
+      <label className="oe-field">
+        <span>What are you building—and your timeline?</span>
+        <textarea name="message" rows={5} required />
       </label>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={sending}
-          className="inline-flex items-center justify-center bg-gold-500 px-7 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+      <div className="oe-actions" style={{ marginTop: 0 }}>
+        <button type="submit" disabled={sending} className="oe-btn">
           {sending ? "Sending…" : "Request a consult"}
         </button>
       </div>
-      <p role="status" aria-live="polite" className="min-h-5 text-sm text-slate-300">
+      <p role="status" aria-live="polite" className="oe-status">
         {status}
       </p>
-      <p className="text-xs leading-relaxed text-slate-400">
+      <p className="oe-note">
         Please do not send confidential, sensitive, or time-sensitive
         information through this form. Submitting a message does not create an
         attorney-client relationship.

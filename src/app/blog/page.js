@@ -1,161 +1,122 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { useMemo } from "react";
-import Eyebrow from "../../components/Eyebrow";
+import { papers } from "../../lib/content";
+
+export const metadata = {
+  title: "Insights",
+  description:
+    "Selected writing from Open Esquire on law, technology, Web3, and emerging markets, plus the firm’s research papers on Ethereum.",
+  alternates: { canonical: "/blog/" },
+};
+
+const posts = [
+  {
+    title: "Autonomous Lawyering Using OpenLaw",
+    summary:
+      "Ethics, scale, and what autonomy could look like in a world with open networks.",
+    link: "https://medium.com/@openlawesq/autonomous-lawyering-using-openlaw-dad9c604975b",
+    tag: "Strategy",
+  },
+  {
+    title: "Uniswag: Selling Products on Uniswap",
+    summary:
+      "A practical look at tokenized products and AMM mechanics for real commerce.",
+    link: "https://medium.com/@openlawesq/uniswag-selling-products-on-uniswap-f2d4fb25f82f",
+    tag: "Web3",
+  },
+];
 
 export default function Blog() {
-  const posts = useMemo(
-    () => [
-      {
-        title: "Autonomous Lawyering Using OpenLaw",
-        summary:
-          "Ethics, scale, and what autonomy could look like in a world with open networks.",
-        link: "https://medium.com/@openlawesq/autonomous-lawyering-using-openlaw-dad9c604975b",
-        tag: "Strategy",
-      },
-      {
-        title: "Uniswag: Selling Products on Uniswap",
-        summary:
-          "A practical look at tokenized products and AMM mechanics for real commerce.",
-        link: "https://medium.com/@openlawesq/uniswag-selling-products-on-uniswap-f2d4fb25f82f",
-        tag: "Web3",
-      },
-      {
-        title: "Decentralized Finance on the Ethereum Blockchain",
-        summary:
-          "How decentralized applications change legal advice and financial access globally.",
-        link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3359732",
-        tag: "Research",
-      },
-    ],
-    []
-  );
-
-  const featured = posts[0];
-
   return (
-    <div className="bg-stone-50">
-      <section className="relative overflow-hidden border-b border-ink-800 bg-ink-950 text-white">
-        <div className="absolute inset-0 bg-hero-radial" />
-        <div className="absolute inset-0 bg-grain opacity-40" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
-          <div className="max-w-3xl">
-            <Eyebrow dark>Insights</Eyebrow>
-            <h1 className="mt-5 font-serif text-4xl font-normal tracking-tight md:text-5xl md:leading-tight">
-              Writing on law, technology, and emerging markets.
-            </h1>
-            <div className="mt-6 h-px w-16 bg-gold-500" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300/90">
-              Selected publications and notes aimed at founders, builders, and
-              practitioners.
-            </p>
-          </div>
+    <>
+      <div className="oe-titlerow">
+        <div>
+          <p className="oe-label">Writing</p>
+          <h1 className="oe-title oe-title--page" style={{ marginTop: 14 }}>
+            INSIGHTS
+          </h1>
         </div>
-      </section>
+        <p className="oe-matter">Selected publications and notes</p>
+      </div>
+      <p className="oe-lede" style={{ marginTop: 22 }}>
+        Writing on law, technology, and emerging markets, aimed at founders,
+        builders, and practitioners. A few representative pieces; more available
+        upon request.
+      </p>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
-        <motion.article
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="border-b border-stone-200 pb-14"
-        >
-          <Eyebrow>Featured</Eyebrow>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-gold-700">
-              {featured.tag}
-            </span>
-          </div>
-          <h2 className="mt-4 max-w-3xl font-serif text-3xl font-normal tracking-tight text-slate-900 md:text-4xl">
-            {featured.title}
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-            {featured.summary}
-          </p>
-          <Link
-            href={featured.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 bg-ink-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink-800"
-          >
-            Read
-            <span aria-hidden>↗</span>
-          </Link>
-        </motion.article>
+      <div className="oe-divider" />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_minmax(0,18rem)] lg:gap-16">
-          <div>
-            <Eyebrow>Library</Eyebrow>
-            <h2 className="mt-4 font-serif text-3xl font-normal tracking-tight text-slate-900">
-              Featured writing
+      <div className="oe-grid-aside">
+        <div>
+          <section aria-labelledby="essays-title">
+            <h2 id="essays-title" className="oe-label">
+              I. Essays
             </h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600">
-              A few representative pieces. More available upon request.
-            </p>
-
-            <div className="mt-10 border-t border-stone-200">
-              {posts.map((post, index) => (
-                <motion.div
-                  key={post.title}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  <Link
-                    href={post.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group grid gap-2 border-b border-stone-200 py-8 transition md:grid-cols-[6rem_1fr] md:gap-8"
-                  >
-                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-gold-700">
-                      {post.tag}
-                    </span>
-                    <div>
-                      <h3 className="font-serif text-xl font-normal tracking-tight text-slate-900 transition group-hover:text-ink-800 md:text-2xl">
-                        {post.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {post.summary}
-                      </p>
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-900">
-                        Read
-                        <span
-                          className="transition group-hover:translate-x-0.5"
-                          aria-hidden
-                        >
-                          ↗
-                        </span>
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
+            <ol className="oe-points" style={{ marginTop: 16 }}>
+              {posts.map((post) => (
+                <li key={post.link}>
+                  <div>
+                    <p className="oe-cite">{post.tag}</p>
+                    <h3 className="oe-h3" style={{ marginTop: 4 }}>
+                      <a href={post.link} rel="noopener noreferrer">
+                        {post.title} ↗
+                      </a>
+                    </h3>
+                    <p className="oe-p">{post.summary}</p>
+                  </div>
+                </li>
               ))}
-            </div>
-          </div>
+            </ol>
+          </section>
 
-          <aside className="lg:pt-2">
-            <div className="border-t border-stone-200 pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-              <Eyebrow>Need help applying this?</Eyebrow>
-              <h2 className="mt-4 font-serif text-2xl font-normal tracking-tight text-slate-900">
-                Turn insight into action.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                If a post relates to your situation, send a short note with your
-                timeline and context. We’ll respond with next steps.
-              </p>
-              <a
-                href="/#contact"
-                className="mt-6 inline-flex items-center justify-center bg-ink-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-ink-800"
-              >
-                Email to get started
-              </a>
-            </div>
-          </aside>
+          <section
+            id="research"
+            className="oe-section"
+            aria-labelledby="research-title"
+          >
+            <h2 id="research-title" className="oe-label">
+              II. Research
+            </h2>
+            <p className="oe-p oe-prose" style={{ marginTop: 12 }}>
+              Five working papers on Ethereum, published on SSRN between 2016
+              and 2019 and cited in the Journal of Financial Regulation, a
+              European Commission Joint Research Centre report, the UMKC Law
+              Review, Frontiers in Blockchain, IEEE, and Annual Reviews.
+            </p>
+            <ol className="oe-points" style={{ marginTop: 20 }}>
+              {papers.map((paper) => (
+                <li key={paper.id}>
+                  <div>
+                    <h3 className="oe-h3">
+                      <a href={paper.href} rel="noopener noreferrer">
+                        {paper.title} ↗
+                      </a>
+                    </h3>
+                    <p className="oe-cite" style={{ marginTop: 6 }}>
+                      {paper.cite}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-      </section>
-    </div>
+
+        <aside aria-labelledby="apply-title">
+          <p className="oe-label oe-label--muted">Need help applying this?</p>
+          <h2 id="apply-title" className="oe-h2" style={{ fontSize: 22 }}>
+            Turn insight into action.
+          </h2>
+          <p className="oe-small" style={{ marginTop: 12 }}>
+            If a piece relates to your situation, send a short note with your
+            timeline and context. We’ll respond with next steps.
+          </p>
+          <div className="oe-actions" style={{ marginTop: 20 }}>
+            <Link href="/#contact" className="oe-btn oe-btn--ghost">
+              Request a consult
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }

@@ -2,6 +2,17 @@
 
 import { useState } from "react";
 
+const topics = [
+  "An offering or fundraise",
+  "A fund or investment vehicle",
+  "A token, protocol, or DAO",
+  "Stablecoins and the GENIUS Act",
+  "A compliance program",
+  "A regulator or enforcement question",
+  "A commercial or product contract",
+  "Something else",
+];
+
 export default function ContactForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
@@ -36,46 +47,50 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="oe-form">
-      <input
-        type="hidden"
-        name="_subject"
-        value="New consult request from openesquire.com"
-      />
-      <input
-        type="text"
-        name="_honey"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="oe-honey"
-      />
-      <div className="oe-form-row">
-        <label className="oe-field">
+    <form
+      onSubmit={handleSubmit}
+      action="https://formsubmit.co/b1cd22c342928e9dffbcf98f9ecb7ee7"
+      method="POST"
+      className="form"
+    >
+      <input type="hidden" name="_subject" value="New consult request from openesquire.com" />
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="honey" />
+      <div className="form-row">
+        <label className="field">
           <span>Name</span>
-          <input name="name" autoComplete="name" required />
+          <input id="c-name" name="name" autoComplete="name" required />
         </label>
-        <label className="oe-field">
+        <label className="field">
           <span>Email</span>
-          <input name="email" type="email" autoComplete="email" required />
+          <input id="c-email" name="email" type="email" autoComplete="email" required />
         </label>
       </div>
-      <label className="oe-field">
-        <span>What are you building—and your timeline?</span>
-        <textarea name="message" rows={5} required />
+      <label className="field">
+        <span>What is this about?</span>
+        <select id="c-topic" name="topic" defaultValue="">
+          <option value="" disabled>
+            Choose one
+          </option>
+          {topics.map((topic) => (
+            <option key={topic}>{topic}</option>
+          ))}
+        </select>
       </label>
-      <div className="oe-actions" style={{ marginTop: 0 }}>
-        <button type="submit" disabled={sending} className="oe-btn">
+      <label className="field">
+        <span>What are you building—and your timeline?</span>
+        <textarea id="c-message" name="message" rows={5} required />
+      </label>
+      <div className="form-foot">
+        <button type="submit" disabled={sending} className="btn">
           {sending ? "Sending…" : "Request a consult"}
         </button>
+        <p role="status" aria-live="polite" className="form-status" data-nohash>
+          {status}
+        </p>
       </div>
-      <p role="status" aria-live="polite" className="oe-status">
-        {status}
-      </p>
-      <p className="oe-note">
-        Please do not send confidential, sensitive, or time-sensitive
-        information through this form. Submitting a message does not create an
-        attorney-client relationship.
+      <p className="fine">
+        Please do not send confidential, sensitive, or time-sensitive information through this
+        form. Submitting a message does not create an attorney-client relationship.
       </p>
     </form>
   );

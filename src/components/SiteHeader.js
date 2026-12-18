@@ -5,30 +5,19 @@ import { tagline } from "../lib/content";
 
 export default function SiteHeader() {
   return (
-    <header>
-      <div className="oe-letterhead">
-        <Link href="/" className="oe-brand">
-          <Image
-            src="/seal.png"
-            alt=""
-            width={52}
-            height={52}
-            className="oe-seal"
-            priority
-            unoptimized
-          />
-          <span className="oe-brand-text">
-            <span className="oe-wordmark">
+    <header className="top">
+      <div className="top-in">
+        <Link href="/" className="brand" aria-label="Open Esquire — home">
+          <Image src="/seal.png" alt="" width={40} height={40} className="brand-seal" priority unoptimized />
+          <span className="brand-text">
+            <span className="wordmark">
               OPEN <span>ESQUIRE</span>
             </span>
-            <span className="oe-tagline" aria-label={tagline}>
-              {tagline}
-            </span>
+            <span className="brand-tag">{tagline}</span>
           </span>
         </Link>
         <SiteNav />
       </div>
-      <div className="oe-rule" />
     </header>
   );
 }

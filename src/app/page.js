@@ -1,224 +1,271 @@
+import Image from "next/image";
 import Link from "next/link";
+import Block from "../components/Block";
 import ContactForm from "../components/ContactForm";
-import { links, practices } from "../lib/content";
+import Countdown from "../components/Countdown";
+import Guilloche from "../components/Guilloche";
+import { links, methods, posts, practices, proof, steps } from "../lib/content";
+import { checkedOn, dates } from "../lib/genius";
 
-const methods = [
-  {
-    t: "Structured risk memos",
-    d: "Plain English, citations where they matter, and a recommended path.",
-  },
-  {
-    t: "Negotiation that preserves the deal",
-    d: "Redlines and fallback positions aligned to your commercial goals.",
-  },
-  {
-    t: "Operator-first cadence",
-    d: "Advice timed to milestones: fundraising, launches, and diligence windows.",
-  },
+const facts = [
+  ["17+", "years in private practice"],
+  ["30+", "clients across the Ethereum ecosystem"],
+  ["GC", "to CW Digital Funds, a digital-asset investment manager"],
+  ["PA", "admitted to practice in Pennsylvania"],
 ];
+
+function PracticeBody({ practice }) {
+  // The first letter is the target of the footer's integrity demonstration.
+  if (practice.key !== "sec") return practice.body;
+  return (
+    <>
+      <span data-tamper="0" data-original="O">O</span>
+      {practice.body.slice(1)}
+    </>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      <section className="oe-hero" aria-labelledby="hero-title">
-        <div>
-          <p className="oe-label">Open Esquire · Pittsburgh, Pennsylvania</p>
-          <h1 id="hero-title" className="oe-title">
-            Counsel for the <span className="oe-nowrap">on-chain</span>{" "}
-            economy.
-          </h1>
-          <p className="oe-lede">
-            Attorney-led counsel for founders, funds, and operators: corporate
-            and securities work, digital-asset mechanics, and regulatory
-            strategy you can actually ship against.
+      <section className="hero" id="top" data-block="01" data-label="Opening" aria-labelledby="hero-t">
+        <Guilloche ax={0.77} ay={0.5} scale={0.47} />
+        <div className="hero-seal" aria-hidden="true" data-nohash>
+          <Image src="/seal.png" alt="" width={176} height={176} priority unoptimized />
+        </div>
+        <div className="wrap hero-in">
+          <p className="blk-meta" data-nohash>
+            <span className="label">Block 01 — Open Esquire · Pittsburgh, Pennsylvania</span>
+            <a className="hash" href="#integrity" data-hash-for="01" title="SHA-256 of this section">
+              0x······
+            </a>
           </p>
-          <div className="oe-actions">
-            <a href="#contact" className="oe-btn">
+          <h1 id="hero-t">
+            Counsel for the <em>on-chain</em> economy.
+          </h1>
+          <p className="lede">
+            Securities, fund, and digital-asset law for founders, funds, and operators—from a
+            general counsel who has advised more than thirty clients across the Ethereum ecosystem
+            and works hands-on with the code.
+          </p>
+          <div className="actions">
+            <a href="#contact" className="btn">
               Request a consult
             </a>
-            <Link href="/bio" className="oe-btn oe-btn--ghost">
-              Credentials
+            <Link href="/genius-act" className="btn btn--ghost">
+              Stablecoin desk
             </Link>
           </div>
-        </div>
-
-        <aside className="oe-meta-card" aria-label="At a glance">
-          <p className="oe-label">At a glance</p>
-          <dl className="oe-meta">
-            <dt>Counsel</dt>
-            <dd>Robert D. Leonhard</dd>
-            <dt>Admitted</dt>
-            <dd>Pennsylvania</dd>
-            <dt>Experience</dt>
-            <dd>17+ years in private practice</dd>
-            <dt>Clients</dt>
-            <dd>30+ across the Ethereum ecosystem</dd>
-            <dt>Also</dt>
-            <dd>General Counsel, CW Digital Funds</dd>
-            <dt>Focus</dt>
-            <dd className="re">Securities · Digital assets · Regulatory</dd>
+          <dl className="facts">
+            {facts.map(([value, label]) => (
+              <div key={value}>
+                <dt>{value}</dt>
+                <dd>{label}</dd>
+              </div>
+            ))}
           </dl>
-        </aside>
+        </div>
       </section>
 
-      <section
-        id="practice"
-        className="oe-section"
-        aria-labelledby="practice-title"
-      >
-        <div className="oe-section-head">
-          <p className="oe-label">Practice</p>
-          <h2 id="practice-title" className="oe-h2">
-            Where law meets product, markets, and code.
-          </h2>
-          <p className="oe-p oe-prose">
-            Structured advice for decisions that cannot wait: launches,
-            partnerships, token design, fund formation, and the memos that keep
-            boards aligned.
-          </p>
+      <Block n="02" id="clock" label="The clock" className="blk--clock">
+        <div className="clock">
+          <div>
+            <h2 id="clock-t">Federal stablecoin law.</h2>
+            <Countdown
+              to={dates.effective}
+              lead="The GENIUS Act takes effect in"
+              fallback="The GENIUS Act takes effect January 18, 2027."
+              passed="The GENIUS Act has been in effect since January 18, 2027."
+            />
+          </div>
+          <div className="clock-side">
+            <p>
+              On January 18, 2027, issuing a payment stablecoin in the United States becomes a
+              licensed activity. The OCC and FDIC rules are final. Treasury’s rules on who may
+              issue, offer, and sell are still proposals.
+            </p>
+            <div className="actions">
+              <Link href="/genius-act" className="btn">
+                See which provisions reach you
+              </Link>
+            </div>
+            <p className="fine">Rule status checked {checkedOn}.</p>
+          </div>
         </div>
-        <ol className="oe-points oe-points--split">
-          {practices.map((p) => (
-            <li key={p.title}>
+      </Block>
+
+      <Block n="03" id="practice" label="Practice">
+        <header className="head">
+          <h2 id="practice-t">Where law meets product, markets, and code.</h2>
+          <p className="lede">
+            Structured advice for decisions that cannot wait: launches, partnerships, token design,
+            fund formation, and the memos that keep boards aligned.
+          </p>
+        </header>
+        <ul className="rows">
+          {practices.map((practice) => (
+            <li key={practice.key} className="row">
+              <h3>{practice.title}</h3>
               <div>
-                <h3 className="oe-h3">{p.title}</h3>
-                <p className="oe-p">{p.body}</p>
+                <p>
+                  <PracticeBody practice={practice} />
+                </p>
+                {practice.href ? (
+                  <Link href={practice.href} className="more">
+                    {practice.cta} →
+                  </Link>
+                ) : null}
               </div>
             </li>
           ))}
+        </ul>
+      </Block>
+
+      <div className="divider" aria-hidden="true">
+        <Guilloche variant="band" />
+      </div>
+
+      <Block n="04" id="record" label="The record">
+        <header className="head">
+          <h2 id="record-t">Credentials you can check.</h2>
+          <p className="lede">The research and the code are public. Follow the links.</p>
+        </header>
+        <ul className="proof">
+          {proof.map((item) => (
+            <li key={item.label}>
+              <p className="label label--muted">{item.label}</p>
+              <h3>{item.claim}</h3>
+              <p>{item.detail}</p>
+              {item.href ? (
+                item.external ? (
+                  <a href={item.href} className="more" rel="noopener noreferrer">
+                    {item.cta} ↗
+                  </a>
+                ) : (
+                  <Link href={item.href} className="more">
+                    {item.cta} →
+                  </Link>
+                )
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block n="05" id="engagement" label="Engagement">
+        <header className="head">
+          <h2 id="engagement-t">Serious work product. Zero theatrics.</h2>
+          <p className="lede">
+            Decision-ready options, crisp writing, and direct access to judgment. The attorney you
+            talk to is the attorney who does the work.
+          </p>
+        </header>
+        <ol className="steps">
+          {steps.map((step, index) => (
+            <li key={step.t}>
+              <span className="steps-n">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.t}</h3>
+              <p>{step.d}</p>
+            </li>
+          ))}
         </ol>
-      </section>
+        <ul className="methods">
+          {methods.map((method) => (
+            <li key={method.t}>
+              <h3>{method.t}</h3>
+              <p>{method.d}</p>
+            </li>
+          ))}
+        </ul>
+      </Block>
 
-      <section className="oe-section" aria-labelledby="engagement-title">
-        <div className="oe-grid-aside">
+      <Block n="06" id="counsel" label="Counsel">
+        <div className="counsel">
+          <figure className="counsel-fig">
+            <Image src="/counsel.jpg" alt="Robert D. Leonhard" width={720} height={1518} unoptimized />
+          </figure>
           <div>
-            <p className="oe-label">Engagement</p>
-            <h2 id="engagement-title" className="oe-h2">
-              Serious work product. Zero theatrics.
-            </h2>
-            <p className="oe-p oe-prose" style={{ marginTop: 14 }}>
-              You get decision-ready options, crisp writing, and direct access
-              to judgment—not a parade of juniors or vague “it depends.”
+            <h2 id="counsel-t">Robert D. Leonhard</h2>
+            <p className="lede">
+              Robert D. Leonhard leads Open Esquire and serves as General Counsel of CW Digital
+              Funds, a digital-asset investment manager.
             </p>
-          </div>
-          <ol className="oe-points">
-            {methods.map((m) => (
-              <li key={m.t}>
-                <div>
-                  <h3 className="oe-h3">{m.t}</h3>
-                  <p className="oe-p">{m.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="oe-section" aria-labelledby="counsel-title">
-        <div className="oe-grid-aside">
-          <div className="oe-prose">
-            <p className="oe-label">Counsel</p>
-            <h2 id="counsel-title" className="oe-h2">
-              Robert D. Leonhard
-            </h2>
-            <p className="oe-p" style={{ marginTop: 14 }}>
-              Founder of Open Esquire and General Counsel of CW Digital Funds, a
-              digital-asset investment manager. Seventeen-plus years in private
-              practice, and outside counsel to more than thirty clients across
-              the Ethereum ecosystem on offerings, funds, DAOs, governance,
+            <p>
+              Seventeen-plus years in private practice, and outside counsel to more than thirty
+              clients across the Ethereum ecosystem on offerings, funds, DAOs, governance,
               commercial transactions, enforcement questions, and compliance.
             </p>
-            <p className="oe-p">
-              Author of five working papers on Ethereum (2016–2019), cited in
-              the Journal of Financial Regulation, a European Commission Joint
-              Research Centre report, and the UMKC Law Review. Served in the
-              West Virginia Army National Guard from 1999 to 2005 as a Field
-              Artillery NCO, deployed December 2003 to March 2005 with the
-              10th Mountain Division.
+            <p>
+              Author of five working papers on Ethereum (2016–2019), cited in the Journal of
+              Financial Regulation, a European Commission Joint Research Centre report, and the
+              UMKC Law Review. Served in the West Virginia Army National Guard from 1999 to 2005 as
+              a Field Artillery NCO, deployed December 2003 to March 2005 with the 10th Mountain
+              Division.
             </p>
-            <div className="oe-actions">
-              <Link href="/bio" className="oe-btn oe-btn--ghost">
+            <div className="actions">
+              <Link href="/bio" className="btn btn--ghost">
                 Full credentials
               </Link>
+              <a href={links.profile} className="more" rel="noopener noreferrer">
+                Personal profile ↗
+              </a>
             </div>
           </div>
-          <div>
-            <p className="oe-label oe-label--muted">The record</p>
-            <ul className="oe-linklist" style={{ marginTop: 14 }}>
-              <li>
-                <Link href="/bio">Credentials &amp; background</Link>
-              </li>
-              <li>
-                <Link href="/blog#research">Research papers on SSRN</Link>
-              </li>
-              <li>
-                <a href={links.verifier} rel="noopener noreferrer">
-                  Open Esquire Verifier ↗
-                </a>
-              </li>
-              <li>
-                <a href={links.github} rel="noopener noreferrer">
-                  Code on GitHub ↗
-                </a>
-              </li>
-              <li>
-                <a href={links.profile} rel="noopener noreferrer">
-                  Personal profile ↗
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
-      </section>
+      </Block>
 
-      <section className="oe-section" aria-labelledby="writing-title">
-        <div className="oe-grid-aside">
-          <div className="oe-prose">
-            <p className="oe-label">Writing</p>
-            <h2 id="writing-title" className="oe-h2">
-              Insights.
-            </h2>
-            <p className="oe-p" style={{ marginTop: 14 }}>
-              Selected publications and notes on law, technology, and emerging
-              markets, aimed at founders, builders, and practitioners.
+      <Block n="07" id="insights" label="Insights">
+        <header className="head">
+          <h2 id="insights-t">Writing that does the work.</h2>
+        </header>
+        <ul className="cards">
+          <li className="card card--lead">
+            <p className="label">Briefing · {checkedOn}</p>
+            <h3>
+              <Link href="/genius-act">The GENIUS Act takes effect January 18, 2027.</Link>
+            </h3>
+            <p>
+              What the statute requires, what the agencies have finalized, what Treasury has only
+              proposed, and a short tool that maps your business to the provisions worth raising.
             </p>
-            <Link href="/blog" className="oe-more">
-              Read insights →
+            <Link href="/genius-act" className="more">
+              Open the stablecoin desk →
             </Link>
-          </div>
-        </div>
-      </section>
+          </li>
+          {posts.map((post) => (
+            <li className="card" key={post.link}>
+              <p className="label label--muted">{post.tag}</p>
+              <h3>
+                <a href={post.link} rel="noopener noreferrer">
+                  {post.title}
+                </a>
+              </h3>
+              <p>{post.summary}</p>
+              <a href={post.link} className="more" rel="noopener noreferrer">
+                Read on Medium ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="after">
+          <Link href="/blog" className="more">
+            All insights and research →
+          </Link>
+        </p>
+      </Block>
 
-      <section
-        id="contact"
-        className="oe-section"
-        aria-labelledby="contact-title"
-      >
-        <div className="oe-grid-aside">
+      <Block n="08" id="contact" label="Contact" className="blk--contact">
+        <div className="contact">
           <div>
-            <p className="oe-label">Contact</p>
-            <h2 id="contact-title" className="oe-h2">
-              Tell us what you are building—and your timeline.
-            </h2>
-            <p className="oe-p oe-prose" style={{ marginTop: 14 }}>
-              A short note with context is enough to start. We will reply with
-              availability and suggested next steps.
+            <h2 id="contact-t">Tell us what you are building—and your timeline.</h2>
+            <p className="lede">
+              A short note with context is enough to start. We will reply with availability and
+              suggested next steps.
             </p>
-            <ContactForm />
           </div>
-          <div>
-            <p className="oe-label oe-label--muted">Also</p>
-            <ul className="oe-linklist" style={{ marginTop: 14 }}>
-              <li>
-                <Link href="/bio">Read the attorney bio first</Link>
-              </li>
-              <li>
-                <Link href="/blog">Browse insights</Link>
-              </li>
-            </ul>
-          </div>
+          <ContactForm />
         </div>
-      </section>
+      </Block>
     </>
   );
 }

@@ -9,17 +9,15 @@ export default function Error({ error, reset }) {
   }, [error]);
 
   return (
-    <div className="oe-status-page">
-      <p className="oe-label">Error</p>
-      <h1 className="oe-title oe-title--page">SOMETHING WENT WRONG</h1>
-      <p className="oe-p">
-        This page hit an unexpected error. You can try again or return home.
-      </p>
-      <div className="oe-actions">
-        <button type="button" onClick={() => reset()} className="oe-btn">
+    <div className="wrap status-page">
+      <p className="label">Error</p>
+      <h1>Something went wrong.</h1>
+      <p className="lede">This page hit an unexpected error. You can try again or return home.</p>
+      <div className="actions">
+        <button type="button" onClick={() => reset()} className="btn">
           Try again
         </button>
-        <Link href="/" className="oe-btn oe-btn--ghost">
+        <Link href="/" className="btn btn--ghost">
           Home
         </Link>
       </div>

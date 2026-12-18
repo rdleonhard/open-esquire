@@ -6,7 +6,7 @@ import { contactEmail, links, siteUrl, tagline } from "../lib/content";
 
 const chakra = Chakra_Petch({
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600", "700"],
   variable: "--font-chakra",
   display: "swap",
 });
@@ -27,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = `Open Esquire — ${tagline}`;
 const description =
-  "Open Esquire is a Pittsburgh law practice for founders, funds, and operators in the on-chain economy: corporate and securities work, digital-asset mechanics, and regulatory strategy you can actually ship against.";
+  "Open Esquire is a Pittsburgh law practice for founders, funds, and operators in the on-chain economy: corporate and securities work, digital assets, payment stablecoins under the GENIUS Act, and regulatory strategy you can actually ship against.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -97,6 +97,7 @@ const jsonLd = {
   knowsAbout: [
     "Corporate and securities law",
     "Digital assets",
+    "Payment stablecoins and the GENIUS Act",
     "Regulatory strategy and compliance",
     "Commercial contracts",
   ],
@@ -104,44 +105,15 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={[chakra.variable, grotesk.variable, jetbrains.variable].join(
-        " ",
-      )}
-    >
+    <html lang="en" className={[chakra.variable, grotesk.variable, jetbrains.variable].join(" ")}>
       <body>
-        <a href="#main" className="oe-skip">
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <div className="oe-stage">
-          <div className="oe-sheet">
-            {/* Seal watermark from the stationery kit */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="oe-watermark"
-              src="/seal.png"
-              alt=""
-              aria-hidden="true"
-              width={460}
-              height={460}
-              loading="lazy"
-            />
-            <div className="oe-z">
-              <SiteHeader />
-            </div>
-            <main id="main" className="oe-z oe-main">
-              {children}
-            </main>
-            <div className="oe-z">
-              <SiteFooter />
-            </div>
-          </div>
-        </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

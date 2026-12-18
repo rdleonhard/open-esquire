@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { papers } from "../../lib/content";
+import Block from "../../components/Block";
+import Guilloche from "../../components/Guilloche";
+import { citedIn, papers, posts } from "../../lib/content";
+import { checkedOn } from "../../lib/genius";
 
 export const metadata = {
   title: "Insights",
@@ -8,115 +11,75 @@ export const metadata = {
   alternates: { canonical: "/blog/" },
 };
 
-const posts = [
-  {
-    title: "Autonomous Lawyering Using OpenLaw",
-    summary:
-      "Ethics, scale, and what autonomy could look like in a world with open networks.",
-    link: "https://medium.com/@openlawesq/autonomous-lawyering-using-openlaw-dad9c604975b",
-    tag: "Strategy",
-  },
-  {
-    title: "Uniswag: Selling Products on Uniswap",
-    summary:
-      "A practical look at tokenized products and AMM mechanics for real commerce.",
-    link: "https://medium.com/@openlawesq/uniswag-selling-products-on-uniswap-f2d4fb25f82f",
-    tag: "Web3",
-  },
-];
-
 export default function Blog() {
   return (
     <>
-      <div className="oe-titlerow">
-        <div>
-          <p className="oe-label">Writing</p>
-          <h1 className="oe-title oe-title--page" style={{ marginTop: 14 }}>
-            INSIGHTS
-          </h1>
-        </div>
-        <p className="oe-matter">Selected publications and notes</p>
-      </div>
-      <p className="oe-lede" style={{ marginTop: 22 }}>
-        Writing on law, technology, and emerging markets, aimed at founders,
-        builders, and practitioners. A few representative pieces; more available
-        upon request.
-      </p>
-
-      <div className="oe-divider" />
-
-      <div className="oe-grid-aside">
-        <div>
-          <section aria-labelledby="essays-title">
-            <h2 id="essays-title" className="oe-label">
-              I. Essays
-            </h2>
-            <ol className="oe-points" style={{ marginTop: 16 }}>
-              {posts.map((post) => (
-                <li key={post.link}>
-                  <div>
-                    <p className="oe-cite">{post.tag}</p>
-                    <h3 className="oe-h3" style={{ marginTop: 4 }}>
-                      <a href={post.link} rel="noopener noreferrer">
-                        {post.title} ↗
-                      </a>
-                    </h3>
-                    <p className="oe-p">{post.summary}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section
-            id="research"
-            className="oe-section"
-            aria-labelledby="research-title"
-          >
-            <h2 id="research-title" className="oe-label">
-              II. Research
-            </h2>
-            <p className="oe-p oe-prose" style={{ marginTop: 12 }}>
-              Five working papers on Ethereum, published on SSRN between 2016
-              and 2019 and cited in the Journal of Financial Regulation, a
-              European Commission Joint Research Centre report, the UMKC Law
-              Review, Frontiers in Blockchain, IEEE, and Annual Reviews.
-            </p>
-            <ol className="oe-points" style={{ marginTop: 20 }}>
-              {papers.map((paper) => (
-                <li key={paper.id}>
-                  <div>
-                    <h3 className="oe-h3">
-                      <a href={paper.href} rel="noopener noreferrer">
-                        {paper.title} ↗
-                      </a>
-                    </h3>
-                    <p className="oe-cite" style={{ marginTop: 6 }}>
-                      {paper.cite}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </div>
-
-        <aside aria-labelledby="apply-title">
-          <p className="oe-label oe-label--muted">Need help applying this?</p>
-          <h2 id="apply-title" className="oe-h2" style={{ fontSize: 22 }}>
-            Turn insight into action.
-          </h2>
-          <p className="oe-small" style={{ marginTop: 12 }}>
-            If a piece relates to your situation, send a short note with your
-            timeline and context. We’ll respond with next steps.
+      <section className="hero hero--page" data-block="01" data-label="Insights" aria-labelledby="insights-t">
+        <Guilloche ax={0.86} ay={0.4} scale={0.38} />
+        <div className="wrap hero-in">
+          <p className="blk-meta" data-nohash>
+            <span className="label">Block 01 — Insights</span>
+            <a className="hash" href="#integrity" data-hash-for="01" title="SHA-256 of this section">
+              0x······
+            </a>
           </p>
-          <div className="oe-actions" style={{ marginTop: 20 }}>
-            <Link href="/#contact" className="oe-btn oe-btn--ghost">
-              Request a consult
-            </Link>
-          </div>
-        </aside>
-      </div>
+          <h1 id="insights-t">Insights.</h1>
+          <p className="lede">
+            Writing on law, technology, and emerging markets, aimed at founders, builders, and
+            practitioners. A few representative pieces; more available upon request.
+          </p>
+        </div>
+      </section>
+
+      <Block n="02" id="briefings" label="Briefings & essays">
+        <ul className="cards">
+          <li className="card card--lead">
+            <p className="label">Briefing · {checkedOn}</p>
+            <h2 id="briefings-t">
+              <Link href="/genius-act">The GENIUS Act takes effect January 18, 2027.</Link>
+            </h2>
+            <p>
+              What the statute requires, what the agencies have finalized, what Treasury has only
+              proposed, and a short tool that maps your business to the provisions worth raising.
+            </p>
+            <Link href="/genius-act" className="more">Open the stablecoin desk →</Link>
+          </li>
+          {posts.map((post) => (
+            <li className="card" key={post.link}>
+              <p className="label label--muted">{post.tag}</p>
+              <h3>
+                <a href={post.link} rel="noopener noreferrer">{post.title}</a>
+              </h3>
+              <p>{post.summary}</p>
+              <a href={post.link} className="more" rel="noopener noreferrer">Read on Medium ↗</a>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <Block n="03" id="research" label="Research">
+        <header className="head">
+          <h2 id="research-t">Five working papers on Ethereum.</h2>
+          <p className="lede">
+            Published on SSRN between 2016 and 2019 and cited in {citedIn.slice(0, 3).join(", ")},
+            {" "}Frontiers in Blockchain, IEEE, and Annual Reviews.
+          </p>
+        </header>
+        <ul className="rows rows--tight rows--dated">
+          {papers.map((paper) => (
+            <li className="row" key={paper.id}>
+              <span className="row-date">{paper.year}</span>
+              <h3>
+                <a href={paper.href} rel="noopener noreferrer">{paper.title}</a>
+              </h3>
+              <div><p className="cite">{paper.cite}</p></div>
+            </li>
+          ))}
+        </ul>
+        <div className="actions after">
+          <Link href="/#contact" className="btn">Request a consult</Link>
+        </div>
+      </Block>
     </>
   );
 }

@@ -24,6 +24,7 @@ Firm copy lives in `src/lib/content.js`. Every entry traces to the owner's recor
 - `Chain.js` hashes each `[data-block]` section with SHA-256 in the visitor's browser and chains it to the one before. Mark anything that changes after load (`Countdown`, form status, the spotter) with `data-nohash`, or its block will read as broken. Nothing is written to a blockchain.
 - `Spotter.js` runs `spot()` from `src/lib/genius.js`. It flags provisions; it does not conclude that any applies.
 - The contact form posts to FormSubmit.
+- Fonts (Chakra Petch, Space Grotesk, JetBrains Mono, all under the SIL Open Font License) are served from `src/fonts`, so a build needs no network access.
 
 ## Develop
 

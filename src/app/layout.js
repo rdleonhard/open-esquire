@@ -1,26 +1,30 @@
 import "./globals.css";
-import { Chakra_Petch, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { contactEmail, links, siteUrl, tagline } from "../lib/content";
 
-const chakra = Chakra_Petch({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// The brand faces are served from the repository so a build never depends on a font host.
+const chakra = localFont({
+  src: [
+    { path: "../fonts/ChakraPetch-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/ChakraPetch-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/ChakraPetch-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-chakra",
   display: "swap",
 });
 
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const grotesk = localFont({
+  src: "../fonts/SpaceGrotesk-var.woff2",
+  weight: "300 700",
   variable: "--font-grotesk",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrains = localFont({
+  src: "../fonts/JetBrainsMono-var.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains",
   display: "swap",
 });

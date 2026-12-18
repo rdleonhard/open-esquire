@@ -132,8 +132,9 @@ export default function Home() {
               Author of five working papers on Ethereum (2016–2019), cited in
               the Journal of Financial Regulation, a European Commission Joint
               Research Centre report, and the UMKC Law Review. Served in the
-              U.S. Army and West Virginia National Guard as a Field Artillery
-              NCO, including a one-year deployment to Iraq.
+              West Virginia Army National Guard from 1999 to 2005 as a Field
+              Artillery NCO, deployed December 2003 to March 2005 with the
+              10th Mountain Division.
             </p>
             <div className="oe-actions">
               <Link href="/bio" className="oe-btn oe-btn--ghost">

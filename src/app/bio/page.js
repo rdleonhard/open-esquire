@@ -171,9 +171,11 @@ export default function Bio() {
           </table>
         </div>
         <p className="oe-p oe-prose" style={{ marginTop: 20 }}>
-          <strong>Military service.</strong> U.S. Army and West Virginia
-          National Guard, Field Artillery, non-commissioned officer (E-5).
-          Convoy escort duty and a one-year deployment to Iraq.
+          <strong>Military service.</strong> West Virginia Army National
+          Guard, 1999–2005, Field Artillery, non-commissioned officer (E-5),
+          followed by two years in inactive status. Deployed December 2003 –
+          March 2005, attached to the 10th Mountain Division: convoy escort
+          in Iraq.
         </p>
       </section>
 
